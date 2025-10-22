@@ -1,0 +1,19 @@
+import React from "react";
+import { useLoaderData } from "react-router";
+import User from "../User/User";
+
+const Users = () => {
+  const users = useLoaderData();
+//   console.log(users);
+  return (
+    <div>
+      <div className="grid grid-cols-3 text-center">
+        {users.map((user) => (
+          <User key={user.id} user={user}></User>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default Users;
